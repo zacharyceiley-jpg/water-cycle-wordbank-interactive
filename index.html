@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Cycle Dropdowns</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      background-color: #0d1117;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .water-cycle-dropdowns {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .water-cycle-dropdowns details {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .water-cycle-dropdowns details:hover {
+      border-color: #58a6ff;
+    }
+
+    .water-cycle-dropdowns details[open] {
+      border-color: #388bfd;
+      background-color: #1c2128;
+    }
+
+    .water-cycle-dropdowns summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #f0f6fc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    /* Hide default browser arrow */
+    .water-cycle-dropdowns summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Custom chevron indicator */
+    .water-cycle-dropdowns summary::after {
+      content: "";
+      width: 0.55rem;
+      height: 0.55rem;
+      border-right: 2px solid #8b949e;
+      border-bottom: 2px solid #8b949e;
+      transform: rotate(45deg);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      margin-left: 1rem;
+      flex-shrink: 0;
+    }
+
+    .water-cycle-dropdowns details[open] summary::after {
+      transform: rotate(225deg);
+      border-color: #58a6ff;
+    }
+
+    .water-cycle-dropdowns summary:focus-visible {
+      outline: 2px solid #58a6ff;
+      outline-offset: -2px;
+    }
+
+    .water-cycle-dropdowns p {
+      margin: 0;
+      padding: 0.85rem 1.25rem 1.15rem;
+      border-top: 1px solid #21262d;
+      color: #9da7b3;
+      line-height: 1.6;
+      font-size: 0.97rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="water-cycle-dropdowns">
+    <details>
+      <summary>Solar energy</summary>
+      <p>Heat and light energy that comes from the sun, which powers the water cycle by warming up water on Earth.</p>
+    </details>
+
+    <details>
+      <summary>Evaporation</summary>
+      <p>The process where liquid water (from lakes, rivers, or oceans) is heated by the sun and turns into an invisible gas called water vapor, rising into the air.</p>
+    </details>
+
+    <details>
+      <summary>Transpiration</summary>
+      <p>The process where plants absorb water through their roots and release water vapor into the atmosphere through tiny pores in their leaves.</p>
+    </details>
+
+    <details>
+      <summary>Condensation</summary>
+      <p>The process where water vapor in the air cools down and changes back into tiny liquid water droplets, forming clouds.</p>
+    </details>
+
+    <details>
+      <summary>Precipitation</summary>
+      <p>Any form of water—such as rain, snow, sleet, or hail—that falls from clouds back down to Earth's surface when the water droplets become too heavy.</p>
+    </details>
+
+    <details>
+      <summary>Lake</summary>
+      <p>A large body of fresh water surrounded by land that collects runoff and precipitation.</p>
+    </details>
+
+    <details>
+      <summary>Percolation</summary>
+      <p>The downward movement of water filtering through soil and porous rock layers underground to replenish groundwater.</p>
+    </details>
+  </div>
+</body>
+</html>
