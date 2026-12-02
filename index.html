@@ -1,142 +1,545 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Water Cycle Dropdowns</title>
-  <style>
-    :root {
-      color-scheme: dark;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Cycle Interactive</title>
 
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      padding: 2rem 1rem;
-      min-height: 100vh;
-      background-color: #0d1117;
-      color: #e6edf3;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
+body {
+  margin: 0;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
 
-    .water-cycle-dropdowns {
-      width: 100%;
-      max-width: 640px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
+header {
+  text-align: center;
+  padding: 35px 15px 20px;
+}
 
-    .water-cycle-dropdowns details {
-      background-color: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 10px;
-      overflow: hidden;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
+header h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 0;
+  color: #f0f6fc;
+}
 
-    .water-cycle-dropdowns details:hover {
-      border-color: #58a6ff;
-    }
+header p {
+  color: #8b949e;
+  margin-top: 12px;
+}
 
-    .water-cycle-dropdowns details[open] {
-      border-color: #388bfd;
-      background-color: #1c2128;
-    }
+.legend {
+  text-align: center;
+  color: #58a6ff;
+  font-size: 13px;
+  margin: 12px;
+}
 
-    .water-cycle-dropdowns summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 1rem 1.25rem;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #f0f6fc;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-    }
+.diagram-container {
+  max-width: 1150px;
+  margin: 20px auto 45px;
+  padding: 15px;
+}
 
-    /* Hide default browser arrow */
-    .water-cycle-dropdowns summary::-webkit-details-marker {
-      display: none;
-    }
+.diagram {
+  position: relative;
+  width: 100%;
+  min-height: 690px;
+  background: linear-gradient(180deg, #10243b 0%, #132c42 48%, #123c4a 100%);
+  border: 1px solid #294b65;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 15px 55px #0006;
+}
 
-    /* Custom chevron indicator */
-    .water-cycle-dropdowns summary::after {
-      content: "";
-      width: 0.55rem;
-      height: 0.55rem;
-      border-right: 2px solid #8b949e;
-      border-bottom: 2px solid #8b949e;
-      transform: rotate(45deg);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      margin-left: 1rem;
-      flex-shrink: 0;
-    }
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 
-    .water-cycle-dropdowns details[open] summary::after {
-      transform: rotate(225deg);
-      border-color: #58a6ff;
-    }
+.sun {
+  position: absolute;
+  top: 7%;
+  left: 43%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ffcf65;
+  box-shadow: 0 0 45px #ffcf6580;
+}
 
-    .water-cycle-dropdowns summary:focus-visible {
-      outline: 2px solid #58a6ff;
-      outline-offset: -2px;
-    }
+.cloud {
+  position: absolute;
+  background: #d9e7f5;
+  border-radius: 50px;
+  height: 35px;
+  width: 90px;
+  opacity: .9;
+}
 
-    .water-cycle-dropdowns p {
-      margin: 0;
-      padding: 0.85rem 1.25rem 1.15rem;
-      border-top: 1px solid #21262d;
-      color: #9da7b3;
-      line-height: 1.6;
-      font-size: 0.97rem;
-    }
-  </style>
+.cloud:before,
+.cloud:after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud:before {
+  width: 42px;
+  height: 42px;
+  top: -20px;
+  left: 14px;
+}
+
+.cloud:after {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  right: 12px;
+}
+
+.cloud-one {
+  top: 20%;
+  left: 53%;
+}
+
+.cloud-two {
+  top: 29%;
+  left: 73%;
+  transform: scale(.75);
+}
+
+.water {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 23%;
+  background: linear-gradient(180deg, #188db9, #07517c);
+  border-top: 3px solid #55c8e9;
+}
+
+.water:before {
+  content: "OCEAN / LAKE";
+  position: absolute;
+  top: 45%;
+  width: 100%;
+  text-align: center;
+  color: #b8edff;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
+
+.mountain {
+  position: absolute;
+  bottom: 19%;
+  left: 8%;
+  width: 0;
+  height: 0;
+  border-left: 170px solid transparent;
+  border-right: 170px solid transparent;
+  border-bottom: 270px solid #506f76;
+}
+
+.mountain:after {
+  content: "";
+  position: absolute;
+  left: -43px;
+  top: 35px;
+  width: 0;
+  height: 0;
+  border-left: 43px solid transparent;
+  border-right: 43px solid transparent;
+  border-bottom: 65px solid #d9edf1;
+}
+
+.tree {
+  position: absolute;
+  bottom: 21%;
+  right: 14%;
+  font-size: 90px;
+}
+
+.arrow {
+  position: absolute;
+  color: #79e4f6;
+  font-size: 36px;
+  font-weight: bold;
+  text-shadow: 0 0 12px #38bdf8;
+  animation: pulse 1.8s infinite alternate;
+  z-index: 2;
+}
+
+@keyframes pulse {
+  from { opacity: .5; }
+  to { opacity: 1; }
+}
+
+.arrow-1 { left: 35%; bottom: 34%; transform: rotate(-75deg); }
+.arrow-2 { left: 54%; top: 35%; transform: rotate(-20deg); }
+.arrow-3 { right: 23%; top: 43%; transform: rotate(80deg); }
+.arrow-4 { left: 75%; bottom: 31%; transform: rotate(150deg); }
+
+.hotspot {
+  position: absolute;
+  z-index: 5;
+  border: 2px solid #79d9ff;
+  background: #142d42;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px #0008;
+  transition: .2s;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  background: #176c9c;
+  border-color: white;
+  transform: scale(1.08);
+  outline: none;
+}
+
+.tooltip {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  width: 255px;
+  padding: 17px;
+  border-radius: 15px;
+  background: #161f2c;
+  border: 1px solid #388bfd;
+  box-shadow: 0 12px 35px #000b;
+  color: #e6edf3;
+  text-align: left;
+  font-weight: normal;
+  cursor: default;
+}
+
+.hotspot:hover .tooltip,
+.hotspot:focus-visible .tooltip,
+.hotspot:focus-within .tooltip,
+.hotspot.open .tooltip {
+  display: block;
+}
+
+.tooltip h3 {
+  margin: 0 0 10px;
+  color: #79d9ff;
+  font-size: 17px;
+}
+
+.tooltip p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c3d0df;
+  margin: 10px 0 0;
+}
+
+.tooltip svg {
+  width: 100%;
+  height: 100px;
+  border-radius: 9px;
+  background: #203b53;
+}
+
+.tooltip strong {
+  color: white;
+}
+
+.hotspot.solar { top: 9%; left: 32%; }
+.hotspot.evaporation { bottom: 35%; left: 34%; }
+.hotspot.condensation { top: 27%; left: 56%; }
+.hotspot.precipitation { top: 43%; right: 15%; }
+.hotspot.transpiration { bottom: 33%; right: 9%; }
+.hotspot.collection { bottom: 8%; left: 42%; }
+.hotspot.runoff { bottom: 27%; left: 10%; }
+.hotspot.percolation { bottom: 8%; right: 12%; }
+
+@media(max-width: 650px) {
+  .diagram {
+    min-height: 760px;
+  }
+
+  .hotspot {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
+  .tooltip {
+    width: 215px;
+  }
+
+  .sun {
+    left: 40%;
+  }
+
+  .mountain {
+    left: -10%;
+    transform: scale(.75);
+    transform-origin: bottom left;
+  }
+
+  .tree {
+    right: 2%;
+    font-size: 65px;
+  }
+
+  .hotspot.solar { top: 9%; left: 24%; }
+  .hotspot.evaporation { bottom: 35%; left: 24%; }
+  .hotspot.condensation { top: 26%; left: 52%; }
+  .hotspot.precipitation { top: 43%; right: 3%; }
+  .hotspot.transpiration { bottom: 29%; right: 2%; }
+  .hotspot.collection { bottom: 8%; left: 32%; }
+  .hotspot.runoff { bottom: 25%; left: 2%; }
+  .hotspot.percolation { bottom: 8%; right: 2%; }
+}
+
+.instructions {
+  text-align: center;
+  color: #8b949e;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #6e7681;
+  padding: 25px;
+  font-size: 12px;
+}
+</style>
 </head>
+
 <body>
-  <div class="water-cycle-dropdowns">
-    <details>
-      <summary>Solar energy</summary>
-      <p>Heat and light energy that comes from the sun, which powers the water cycle by warming up water on Earth.</p>
-    </details>
 
-    <details>
-      <summary>Evaporation</summary>
-      <p>The process where liquid water (from lakes, rivers, or oceans) is heated by the sun and turns into an invisible gas called water vapor, rising into the air.</p>
-    </details>
+<header>
+  <h1>🌎 The Water Cycle</h1>
+  <p>Explore how water travels around our planet.</p>
+</header>
 
-    <details>
-      <summary>Transpiration</summary>
-      <p>The process where plants absorb water through their roots and release water vapor into the atmosphere through tiny pores in their leaves.</p>
-    </details>
+<div class="legend">
+  INTERACTIVE SCIENCE DIAGRAM
+</div>
 
-    <details>
-      <summary>Condensation</summary>
-      <p>The process where water vapor in the air cools down and changes back into tiny liquid water droplets, forming clouds.</p>
-    </details>
+<div class="diagram-container">
+  <div class="diagram">
 
-    <details>
-      <summary>Precipitation</summary>
-      <p>Any form of water—such as rain, snow, sleet, or hail—that falls from clouds back down to Earth's surface when the water droplets become too heavy.</p>
-    </details>
+    <svg class="landscape" viewBox="0 0 1100 690"
+         preserveAspectRatio="none">
+      <path d="M0 520 L100 420 L230 235 L390 520 Z"
+            fill="#536f75"/>
+      <path d="M160 520 L400 275 L610 520 Z"
+            fill="#617f7d"/>
+      <path d="M100 420 L230 235 L290 330 L240 305 L205 355 Z"
+            fill="#e0edf1"/>
+      <path d="M400 275 L465 355 L425 340 L395 390 L370 350 Z"
+            fill="#e0edf1"/>
+      <path d="M0 530 Q240 500 450 535 T850 520 T1100 530 L1100 690 L0 690 Z"
+            fill="#1684ae"/>
+      <path d="M0 555 Q200 535 400 555 T800 550 T1100 555"
+            fill="none" stroke="#72d8ed" stroke-width="5"/>
+      <path d="M0 585 Q200 565 400 585 T800 580 T1100 585"
+            fill="none" stroke="#55bfe2" stroke-width="3"/>
+    </svg>
 
-    <details>
-      <summary>Lake</summary>
-      <p>A large body of fresh water surrounded by land that collects runoff and precipitation.</p>
-    </details>
+    <div class="sun"></div>
+    <div class="cloud cloud-one"></div>
+    <div class="cloud cloud-two"></div>
+    <div class="tree">🌳</div>
 
-    <details>
-      <summary>Percolation</summary>
-      <p>The downward movement of water filtering through soil and porous rock layers underground to replenish groundwater.</p>
-    </details>
+    <div class="arrow arrow-1">↑</div>
+    <div class="arrow arrow-2">→</div>
+    <div class="arrow arrow-3">↓</div>
+    <div class="arrow arrow-4">←</div>
+
+    <!-- SOLAR ENERGY -->
+    <button class="hotspot solar">
+      Solar Energy
+      <div class="tooltip">
+        <h3>Solar Energy</h3>
+        <svg viewBox="0 0 230 100">
+          <circle cx="115" cy="48" r="27" fill="#ffd166"/>
+          <g stroke="#ffd166" stroke-width="4">
+            <path d="M115 7 V17 M115 79 V91 M74 48 H84 M146 48 H157 M86 19 L94 27 M137 69 L145 77 M145 19 L137 27 M94 69 L86 77"/>
+          </g>
+        </svg>
+        <p><strong>Solar energy</strong> is the heat and light from the Sun. It provides the energy that drives the water cycle by warming Earth's surface and water.</p>
+      </div>
+    </button>
+
+    <!-- EVAPORATION -->
+    <button class="hotspot evaporation">
+      Evaporation
+      <div class="tooltip">
+        <h3>Evaporation</h3>
+        <svg viewBox="0 0 230 100">
+          <path d="M20 77 Q65 65 110 77 T210 77" stroke="#38bdf8" fill="none" stroke-width="8"/>
+          <g stroke="#b9edff" stroke-width="5" fill="none" stroke-linecap="round">
+            <path d="M65 62 Q48 38 65 18"/>
+            <path d="M115 62 Q98 38 115 18"/>
+            <path d="M165 62 Q148 38 165 18"/>
+          </g>
+        </svg>
+        <p><strong>Evaporation</strong> happens when the Sun heats liquid water, changing it into invisible water vapour that rises into the atmosphere.</p>
+      </div>
+    </button>
+
+    <!-- CONDENSATION -->
+    <button class="hotspot condensation">
+      Condensation
+      <div class="tooltip">
+        <h3>Condensation</h3>
+        <svg viewBox="0 0 230 100">
+          <path d="M65 65 Q45 65 45 48 Q45 31 65 31 Q75 10 98 20 Q119 1 140 27 Q168 22 174 45 Q193 66 166 68 Z"
+                fill="#d9e7f5"/>
+          <circle cx="93" cy="78" r="5" fill="#38bdf8"/>
+          <circle cx="124" cy="79" r="5" fill="#38bdf8"/>
+          <circle cx="153" cy="78" r="5" fill="#38bdf8"/>
+        </svg>
+        <p><strong>Condensation</strong> occurs when water vapour cools and changes back into tiny liquid water droplets, forming clouds.</p>
+      </div>
+    </button>
+
+    <!-- PRECIPITATION -->
+    <button class="hotspot precipitation">
+      Precipitation
+      <div class="tooltip">
+        <h3>Precipitation</h3>
+        <svg viewBox="0 0 230 100">
+          <path d="M65 40 Q40 40 45 22 Q52 3 75 15 Q95 -2 112 15 Q139 5 151 26 Q178 29 169 46 Z"
+                fill="#d9e7f5"/>
+          <g fill="#38bdf8">
+            <path d="M68 55 Q55 73 68 77 Q81 73 68 55"/>
+            <path d="M112 55 Q99 73 112 77 Q125 73 112 55"/>
+            <path d="M153 55 Q140 73 153 77 Q166 73 153 55"/>
+          </g>
+        </svg>
+        <p><strong>Precipitation</strong> is water that falls from clouds to Earth's surface as rain, snow, sleet or hail.</p>
+      </div>
+    </button>
+
+    <!-- TRANSPIRATION -->
+    <button class="hotspot transpiration">
+      Transpiration
+      <div class="tooltip">
+        <h3>Transpiration</h3>
+        <svg viewBox="0 0 230 100">
+          <path d="M115 87 V45" stroke="#75bd70" stroke-width="7"/>
+          <g fill="#5dbb72">
+            <ellipse cx="92" cy="43" rx="25" ry="12" transform="rotate(30 92 43)"/>
+            <ellipse cx="138" cy="43" rx="25" ry="12" transform="rotate(-30 138 43)"/>
+            <ellipse cx="115" cy="24" rx="15" ry="25"/>
+          </g>
+          <g stroke="#a6edff" stroke-width="3" fill="none">
+            <path d="M80 17 Q65 5 80 0"/>
+            <path d="M115 8 Q100 -3 115 -12"/>
+            <path d="M150 17 Q165 5 150 0"/>
+          </g>
+        </svg>
+        <p><strong>Transpiration</strong> is when plants release water vapour into the atmosphere through tiny openings in their leaves.</p>
+      </div>
+    </button>
+
+    <!-- COLLECTION -->
+    <button class="hotspot collection">
+      Collection
+      <div class="tooltip">
+        <h3>Collection</h3>
+        <svg viewBox="0 0 230 100">
+          <path d="M0 55 Q55 40 110 55 T230 55 V100 H0 Z"
+                fill="#168dca"/>
+          <path d="M20 65 Q60 55 100 65 T200 65"
+                fill="none" stroke="#a6edff" stroke-width="4"/>
+          <path d="M20 82 Q60 72 100 82 T200 82"
+                fill="none" stroke="#a6edff" stroke-width="3"/>
+        </svg>
+        <p><strong>Collection</strong> happens when water gathers in oceans, lakes, rivers and other bodies of water.</p>
+      </div>
+    </button>
+
+    <!-- RUNOFF -->
+    <button class="hotspot runoff">
+      Runoff
+      <div class="tooltip">
+        <h3>Runoff</h3>
+        <svg viewBox="0 0 230 100">
+          <path d="M10 15 L80 75 L210 75" fill="none" stroke="#7b9c79" stroke-width="18"/>
+          <path d="M50 35 Q90 65 135 65" fill="none" stroke="#38bdf8" stroke-width="7"/>
+          <path d="M128 56 L145 65 L128 74" fill="none" stroke="#a6edff" stroke-width="5"/>
+        </svg>
+        <p><strong>Runoff</strong> is water that flows over the land into streams, rivers, lakes and eventually the ocean.</p>
+      </div>
+    </button>
+
+    <!-- PERCOLATION -->
+    <button class="hotspot percolation">
+      Percolation
+      <div class="tooltip">
+        <h3>Percolation</h3>
+        <svg viewBox="0 0 230 100">
+          <rect x="0" y="0" width="230" height="100" fill="#765b46"/>
+          <path d="M0 20 H230" stroke="#b4a080" stroke-width="8"/>
+          <g fill="#38bdf8">
+            <path d="M65 25 Q53 43 65 48 Q77 43 65 25"/>
+            <path d="M115 25 Q103 43 115 48 Q127 43 115 25"/>
+            <path d="M165 25 Q153 43 165 48 Q177 43 165 25"/>
+          </g>
+          <g stroke="#38bdf8" stroke-width="4">
+            <path d="M65 50 V80 M115 50 V80 M165 50 V80"/>
+          </g>
+        </svg>
+        <p><strong>Percolation</strong> is the downward movement of water through soil and porous rocks, helping replenish groundwater.</p>
+      </div>
+    </button>
+
   </div>
+
+  <p class="instructions">
+    Hover over a label or focus it with your keyboard to discover its definition and illustration.
+    On touchscreens, tap a label.
+  </p>
+</div>
+
+<footer>
+  WATER CYCLE INTERACTIVE • SCIENCE LEARNING
+</footer>
+
+<script>
+const hotspots = document.querySelectorAll('.hotspot');
+
+hotspots.forEach(button => {
+  button.addEventListener('click', event => {
+    event.stopPropagation();
+
+    const wasOpen = button.classList.contains('open');
+
+    hotspots.forEach(item => {
+      item.classList.remove('open');
+    });
+
+    if (!wasOpen) {
+      button.classList.add('open');
+    }
+  });
+});
+
+document.addEventListener('click', () => {
+  hotspots.forEach(item => item.classList.remove('open'));
+});
+</script>
+
 </body>
 </html>
